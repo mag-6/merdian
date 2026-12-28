@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Centre – Meridian Motors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="service" >
+<div id="site-header"></div>
+<main>
+<section class="alt1"><div class="wrap"><h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">Service centre</h1><br>
+<div class="tbl panel"><table><tr><th>Service</th><th>Duration</th><th>From</th></tr><tbody id="svc-rows"></tbody></table></div></div></section>
+<section class="alt2"><div class="wrap split">
+<div class="panel"><h2>Book an appointment</h2><!-- Requires login: see service() in main.js -->
+<form id="svc-form"><label>Service<select name="svc" id="svc-pick"></select></label><label>Plate number<input name="plate" required></label>
+<label>Date<input type="date" name="date" required></label><button class="btn">Book appointment</button></form><p class="msg" id="svc-msg"></p></div>
+<div class="panel"><h2>Track your service</h2><form id="track"><label>Tracking code<input name="ref" placeholder="e.g. SV123456" required></label><button class="btn ghost">Check status</button></form><br><div id="track-out"></div></div>
+</div></section>
+</main><div id="site-footer"></div><script src="js/main.js"></script></body></html>

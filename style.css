@@ -1,0 +1,91 @@
+/* Meridian Motors – shared styles. Palette from brief. */
+:root{
+  --graphite:#17191E; --midnight:#101B29; --bronze-dark:#201C19; --carbon:#202124;
+  --accent:#C49A62; --text:#E9E6E1; --muted:#9A9791; --line:rgba(255,255,255,.09);
+  --ok:#6FBF8B; --warn:#E0B24F; --bad:#D9695F;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--graphite);color:var(--text);line-height:1.6}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,7vw,5rem)} h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem} h3{font-size:1.4rem}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:4.5rem 0}
+.alt1{background:var(--midnight)} .alt2{background:var(--bronze-dark)} .alt3{background:var(--carbon)}
+.muted{color:var(--muted)}
+
+/* Header / nav */
+header{position:sticky;top:0;z-index:50;background:rgba(23,25,30,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Barlow Condensed';font-size:1.7rem;font-weight:700}
+.logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:1.6rem;padding:0;align-items:center}
+nav a{color:var(--muted);font-size:.95rem} nav a:hover,nav a.active{color:var(--text)}
+nav a.active{border-bottom:2px solid var(--accent);padding-bottom:4px}
+nav a.btn{color:#17191E}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .7rem;border-radius:6px;font-size:1.1rem}
+
+/* Buttons & forms */
+.btn{display:inline-block;background:var(--accent);color:#17191E;padding:.7rem 1.4rem;border:0;border-radius:4px;font:600 .95rem 'Archivo';cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:.35rem .8rem;font-size:.8rem}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.9rem;color:var(--muted)}
+input,select,textarea{background:var(--graphite);border:1px solid var(--line);color:var(--text);padding:.7rem .8rem;border-radius:4px;font:inherit;width:100%}
+.panel{background:var(--carbon);border:1px solid var(--line);border-radius:8px;padding:1.6rem}
+.msg{padding:.8rem 1rem;border-radius:4px;background:rgba(111,191,139,.12);color:var(--ok);display:none}
+.msg.err{background:rgba(217,105,95,.12);color:var(--bad)}
+.msg.show{display:block}
+
+/* Hero */
+.hero{min-height:78vh;display:grid;align-items:center;background:
+  linear-gradient(100deg,var(--graphite) 35%,transparent),radial-gradient(circle at 80% 40%,#1d3350,var(--midnight) 60%)}
+.hero p{max-width:46ch;margin:1.2rem 0 2rem;color:var(--muted);font-size:1.1rem}
+.hero .btn+.btn{margin-left:.6rem}
+
+/* Grids & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.car{background:var(--carbon);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.car .pic{aspect-ratio:16/10;display:grid;place-items:center;font:700 2.2rem 'Barlow Condensed';color:rgba(255,255,255,.18);
+  background:linear-gradient(135deg,var(--midnight),var(--bronze-dark))}
+.car .body{padding:1.1rem;display:grid;gap:.4rem;flex:1}
+.price{color:var(--accent);font:600 1.5rem 'Barlow Condensed'}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.78rem;color:var(--muted)}
+.tags span{border:1px solid var(--line);border-radius:20px;padding:.1rem .6rem}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.8rem;margin-bottom:2rem}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1rem 0}
+.specs div{background:var(--graphite);padding:.8rem;border-radius:6px}
+.specs small{display:block;color:var(--muted)}
+
+/* Tables */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:.75rem;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+th{color:var(--muted);font-weight:500}
+.badge{padding:.15rem .6rem;border-radius:20px;font-size:.78rem;background:rgba(224,178,79,.15);color:var(--warn)}
+.badge.ok{background:rgba(111,191,139,.15);color:var(--ok)}
+
+/* Tabs (login + admin) */
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);color:var(--muted);padding:.5rem 1.1rem;border-radius:4px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#17191E;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stats b{font:600 2.2rem 'Barlow Condensed';color:var(--accent);display:block}
+
+footer{background:var(--bronze-dark);padding:3rem 0 2rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+/* Responsive: tablet & phone */
+@media(max-width:860px){
+  .split,.filters{grid-template-columns:1fr}
+  .burger{display:block}
+  nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--graphite);padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  section{padding:3rem 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
